@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS</title>
+</head>
+<body>
+        <h1>Взаємодія JavaScript з елементами HTML</h1>
+        <input type="number" id="num1" />
+        <select id="op">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+        </select>
+        <input type="number" id="num2" />
+        <button onclick="calc()">=</button>
+        <span id="result"></span>
+        <p>
+            Найпростіший спосіб взаємодіяти з елементом -
+            це задати йому атрибут "id". При цьому
+            звернення до цього елемента буде аналогічним
+            як до змінної з тим же іменем
+        </p>
+        <script>
+            function sum() {
+                var x = Number(num1.value);
+                var y = Number(num2.value)
+                result.innerText = `${x} + ${y} = ${x + y}`;
+            }
+            function min() {
+                var x = Number(num1.value);
+                var y = Number(num2.value)
+                result.innerText = `${x} - ${y} = ${x - y}`;
+            }
+            function mul() {
+                var x = Number(num1.value);
+                var y = Number(num2.value)
+                result.innerText = `${x} * ${y} = ${x * y}`;
+            }
+            function dev() {
+                var x = Number(num1.value);
+                var y = Number(num2.value)
+                result.innerText = `${x} / ${y} = ${x / y}`;
+            }
+            function calc() {
+                if (op.value == "+") sum();
+                if (op.value == "-") min();
+                if (op.value == "*") mul();
+                if (op.value == "/") dev();
+            }
+        </script>
+</body>
+</html>
